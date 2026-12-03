@@ -1,0 +1,36 @@
+# ==================== Secrets ====================
+# Mật khẩu DB chỉ nằm trong .env (Docker) và User Secrets (dev), không bao giờ commit.
+.env
+.env.*
+!.env.example
+
+# ==================== Docs (ghi chú làm việc, không thuộc bài nộp) ====================
+docs/
+
+# ==================== OS / Editor ====================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+.vs/
+
+# ==================== Backend & Tests (.NET) ====================
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+*.suo
+*.DotSettings.user
+
+# Bản build của frontend (vite build ra đây), sinh lại được
+source/backend/UniversityRecords.Api/wwwroot/
+
+# ==================== Frontend (Node / Vite) ====================
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*

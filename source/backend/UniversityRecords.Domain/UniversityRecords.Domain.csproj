@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain không phụ thuộc project hay package nào -->
+
+</Project>

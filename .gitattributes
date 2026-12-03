@@ -1,0 +1,2 @@
+# Script chạy trong container Postgres (Linux): bắt buộc LF, CRLF làm script lỗi
+*.sh text eol=lf
