@@ -1,0 +1,54 @@
+-- Dữ liệu demo / test. Chạy bằng tài khoản owner, sau schema.sql.
+-- Mọi tài khoản demo dùng mật khẩu ghi trong README; ở đây chỉ có hash PBKDF2 (ASP.NET Identity V3).
+-- Course, phân công Lecturer và tài khoản Admin đầu tiên chỉ tạo được qua file này (không có API).
+
+BEGIN;
+
+INSERT INTO users (id, username, password_hash, is_active) VALUES
+    ('10000000-0000-4000-8000-000000000001', 'admin1',      'AQAAAAIAAYagAAAAEJ4S+Azlu8mQPGyKxDPYx9rWpW8gl0FHlNCybkVDStP3TChbiFh35eFrhJvblT8s4g==', true),
+    ('10000000-0000-4000-8000-000000000002', 'auditor1',    'AQAAAAIAAYagAAAAEF1zzi93dDfbTJxi9G4XMsOhSVhJWEegovsBXg5f4WpnA7xTaKodHJlTGG6tHSNLhA==', true),
+    ('10000000-0000-4000-8000-000000000003', 'registrar1',  'AQAAAAIAAYagAAAAEJdCouqrUc04CnI8OjKDz/YKmqo6mbxcWsaeoDXg9gW+VFUa1Xg/s9DDrwg28jOS7Q==', true),
+    ('10000000-0000-4000-8000-000000000004', 'lecturer1',   'AQAAAAIAAYagAAAAEHHeLRS1i316IX7o45f70vCERcPI6r2Po41EpBfTVNVe8UQ7njHisBRHgvpbcZ4HmA==', true),
+    ('10000000-0000-4000-8000-000000000005', 'lecturer2',   'AQAAAAIAAYagAAAAEAYrgFcKmHMYX3Sp3yQLRpnuVGmGMYtZ/IqRazGSjt/hpyKzD0YY8+6CAuNatpbfng==', true),
+    ('10000000-0000-4000-8000-000000000006', 'lectstudent', 'AQAAAAIAAYagAAAAEIi8AEv8WfixiQ1j8qW/dm9oRnrT0lJGSKxfNY8oksRkjDf6vVg0W6tHYI0M3qbUig==', true),
+    ('10000000-0000-4000-8000-000000000007', 'student1',    'AQAAAAIAAYagAAAAEMxDmT8xMh9GXTAW6d3bDYFe+gUST57NityDbWAp1tItBqcIS35X3/XlTWScFQKmuw==', true),
+    ('10000000-0000-4000-8000-000000000008', 'student2',    'AQAAAAIAAYagAAAAEEnZuyiSs87uUthN9AChgBOqFLTDkqCb93trMnsCeWv+FLJKsn6K9VYjhr82wK+ezQ==', true),
+    ('10000000-0000-4000-8000-000000000009', 'disabled1',   'AQAAAAIAAYagAAAAEJtJxP9h3cUTrnju4UT9SmBk02sCztWE5Llhgq4Wa+483b/eJp2xOxid+/DZqH7/Og==', false);
+
+INSERT INTO user_roles (user_id, role) VALUES
+    ('10000000-0000-4000-8000-000000000001', 'SystemAdministrator'),
+    ('10000000-0000-4000-8000-000000000002', 'SecurityAuditor'),
+    ('10000000-0000-4000-8000-000000000003', 'Registrar'),
+    ('10000000-0000-4000-8000-000000000004', 'Lecturer'),
+    ('10000000-0000-4000-8000-000000000005', 'Lecturer'),
+    ('10000000-0000-4000-8000-000000000006', 'Lecturer'),
+    ('10000000-0000-4000-8000-000000000006', 'Student'),
+    ('10000000-0000-4000-8000-000000000007', 'Student'),
+    ('10000000-0000-4000-8000-000000000008', 'Student'),
+    ('10000000-0000-4000-8000-000000000009', 'Student');
+
+INSERT INTO student_profiles (id, student_code, full_name, email, phone, address) VALUES
+    ('10000000-0000-4000-8000-000000000006', '523K0003', 'Le Van Cuong',  'lectstudent@student.tdtu.edu.vn', '0901000003', NULL),
+    ('10000000-0000-4000-8000-000000000007', '523K0001', 'Nguyen Van An', 'student1@student.tdtu.edu.vn',    '0901000001', '19 Nguyen Huu Tho, District 7, HCMC'),
+    ('10000000-0000-4000-8000-000000000008', '523K0002', 'Tran Thi Binh', 'student2@student.tdtu.edu.vn',    '0901000002', NULL),
+    ('10000000-0000-4000-8000-000000000009', '523K0004', 'Pham Thi Dung', 'disabled1@student.tdtu.edu.vn',   NULL,         NULL);
+
+-- Môn A: 502045 (lecturer1, lectstudent); môn B: 503040 (lecturer2).
+INSERT INTO courses (id, code, name) VALUES
+    ('20000000-0000-4000-8000-000000000001', '502045', 'Information Security'),
+    ('20000000-0000-4000-8000-000000000002', '503040', 'Database Systems');
+
+INSERT INTO course_assignments (course_id, lecturer_id) VALUES
+    ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000004'),
+    ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000006'),
+    ('20000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000005');
+
+INSERT INTO enrollments (id, student_id, course_id, enrolled_at) VALUES
+    ('30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000007', '20000000-0000-4000-8000-000000000001', '2026-09-01T00:00:00Z'),
+    ('30000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000008', '20000000-0000-4000-8000-000000000002', '2026-09-01T00:00:00Z'),
+    ('30000000-0000-4000-8000-000000000003', '10000000-0000-4000-8000-000000000006', '20000000-0000-4000-8000-000000000001', '2026-09-01T00:00:00Z');
+
+INSERT INTO grades (enrollment_id, score, recorded_by, recorded_at) VALUES
+    ('30000000-0000-4000-8000-000000000001', 7.50, '10000000-0000-4000-8000-000000000004', '2026-11-20T00:00:00Z');
+
+COMMIT;

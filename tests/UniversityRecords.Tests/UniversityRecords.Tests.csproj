@@ -11,9 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit.v3" />
-    <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="Testcontainers.PostgreSql" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
   </ItemGroup>
@@ -21,6 +19,8 @@
   <ItemGroup>
     <!-- TestWebAppFactory khởi tạo Postgres bằng chính các script trong database/ -->
     <None Include="..\..\database\**\*" LinkBase="database" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Mọi test dùng chung một database, nên chạy tuần tự -->
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
