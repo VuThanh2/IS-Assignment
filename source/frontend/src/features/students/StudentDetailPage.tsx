@@ -11,7 +11,12 @@ import { StudentProfileCard } from './StudentProfileCard';
 export function StudentDetailPage() {
   const { studentId = '' } = useParams();
   const profile = useAsyncData(useCallback(() => getStudent(studentId), [studentId]));
-  const back = <Link to="/students" className="back-link">← Students</Link>;
+  const back = (
+    <Link to="/students" className="back-link">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg>
+      Students
+    </Link>
+  );
 
   if (profile.error instanceof ApiError && profile.error.status === 404) {
     return (
@@ -32,7 +37,12 @@ export function StudentDetailPage() {
 
   return (
     <>
-      <PageHeader back={back} title={student.fullName} subtitle={<span className="mono">{student.studentCode}</span>} />
+      <PageHeader
+        back={back}
+        eyebrow="Student record"
+        title={student.fullName}
+        subtitle={<>Student code <span className="mono">{student.studentCode}</span> · Account {student.username}</>}
+      />
       <div className="detail-grid">
         <EnrollmentsCard studentId={student.id} />
         <StudentProfileCard profile={student} onSaved={(updated) => profile.update(() => updated)} />

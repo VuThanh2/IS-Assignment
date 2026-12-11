@@ -33,16 +33,25 @@ export function UsersTab() {
   return (
     <>
       <div className="toolbar">
-        <input
-          type="search"
-          className="toolbar-search"
-          value={filter}
-          onChange={(event) => setFilter(event.target.value)}
-          placeholder="Filter by username"
-          aria-label="Filter users by username"
-        />
+        <div className="search-bar toolbar-search">
+          <svg className="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" /></svg>
+          <input
+            type="search"
+            className="search-input"
+            value={filter}
+            onChange={(event) => setFilter(event.target.value)}
+            placeholder="Filter by username"
+            aria-label="Filter users by username"
+          />
+        </div>
+        {users.data && (
+          <span className="toolbar-count muted tabular">
+            {needle ? `${visible.length} of ${users.data.length}` : users.data.length} {users.data.length === 1 ? 'account' : 'accounts'}
+          </span>
+        )}
         {canManage && (
           <button type="button" className="button button-primary" onClick={() => setCreating(true)}>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" /></svg>
             New account
           </button>
         )}

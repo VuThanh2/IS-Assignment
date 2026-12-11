@@ -40,6 +40,17 @@ export function toApiFilter(draft: FilterDraft, page: number): AuditLogFilter {
   };
 }
 
+/** A draft covering the last `hours` up to now, keeping the chosen event type. */
+export function recentDraft(draft: FilterDraft, hours: number, now = new Date()): FilterDraft {
+  return { ...draft, from: toLocalInput(new Date(now.getTime() - hours * 60 * MINUTE_MS)), to: '' };
+}
+
+/** `datetime-local` value (local time, whole minutes) for a date. */
+export function toLocalInput(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 export function rangeError(draft: FilterDraft): string | null {
   const from = toInstant(draft.from);
   const to = toInstant(draft.to);

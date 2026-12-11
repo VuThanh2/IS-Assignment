@@ -10,6 +10,16 @@ export function Loading({ label = 'Loading…' }: { label?: string }) {
   );
 }
 
+/** Full-screen placeholder while the session is being restored. */
+export function AppLoading() {
+  return (
+    <div className="app-loading" role="status">
+      <span className="spinner" aria-hidden="true" />
+      <span className="visually-hidden">Loading…</span>
+    </div>
+  );
+}
+
 export function LoadError({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   // Retrying cannot fix a refusal or a missing record.
   const retryable = !(error instanceof ApiError && error.status >= 400 && error.status < 500);

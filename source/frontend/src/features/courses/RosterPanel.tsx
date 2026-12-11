@@ -36,13 +36,17 @@ export function RosterPanel({ courseId }: { courseId: string }) {
 
   return (
     <section className="card">
-      <div className="card-header">
+      <div className="card-header roster-header">
         <div>
-          <h2>{course.name}</h2>
-          <p className="muted">
-            <span className="mono">{course.code}</span> · {students.length} enrolled · {graded} graded
-          </p>
+          <p className="eyebrow mono">{course.code}</p>
+          <h2 className="roster-title">{course.name}</h2>
         </div>
+        {students.length > 0 && (
+          <div className="roster-progress">
+            <span className="muted tabular">{graded} of {students.length} graded</span>
+            <progress value={graded} max={students.length} aria-label="Students graded" />
+          </div>
+        )}
       </div>
 
       {students.length === 0 ? (

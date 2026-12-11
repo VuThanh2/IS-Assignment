@@ -36,9 +36,13 @@ export function MyRecordsPage() {
 
   return (
     <>
-      <PageHeader title={student.fullName} subtitle={`Student code ${student.studentCode} · ${student.username}`} />
+      <PageHeader
+        eyebrow="My records"
+        title={student.fullName}
+        subtitle={<>Student code <span className="mono">{student.studentCode}</span> · Account {student.username}</>}
+      />
 
-      <div className="stack">
+      <div className="detail-grid">
         <section className="card">
           <div className="card-header">
             <h2>Courses and grades</h2>

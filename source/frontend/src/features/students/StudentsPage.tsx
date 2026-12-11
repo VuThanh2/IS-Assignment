@@ -56,6 +56,7 @@ export function StudentsPage() {
         subtitle="Find a student by name or student code."
         actions={
           <button type="button" className="button button-primary" onClick={() => setCreating(true)}>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" /></svg>
             New student profile
           </button>
         }
@@ -89,6 +90,7 @@ export function StudentsPage() {
                 <tr>
                   <th scope="col">Student code</th>
                   <th scope="col">Full name</th>
+                  <th scope="col"><span className="visually-hidden">Open</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -98,6 +100,9 @@ export function StudentsPage() {
                       <Link to={`/students/${student.id}`} className="row-link">{student.studentCode}</Link>
                     </td>
                     <td>{student.fullName}</td>
+                    <td className="row-chevron" aria-hidden="true">
+                      <svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -6,8 +6,14 @@ import { humanize } from '../../shared/lib/format';
 import { useAsyncData } from '../../shared/lib/use-async-data';
 import { listAuditLogs } from './audit-log.api';
 import { AUDIT_EVENT_TYPES } from './audit-log.types';
-import { rangeError, readDraft, readPage, toApiFilter, writeParams, type FilterDraft } from './audit-log-filter';
+import { rangeError, readDraft, readPage, recentDraft, toApiFilter, writeParams, type FilterDraft } from './audit-log-filter';
 import { AuditLogTable } from './AuditLogTable';
+
+const QUICK_RANGES = [
+  { label: 'Last hour', hours: 1 },
+  { label: 'Last 24 hours', hours: 24 },
+  { label: 'Last 7 days', hours: 24 * 7 },
+] as const;
 
 export function AuditLogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -45,6 +51,11 @@ export function AuditLogPage() {
     setSearchParams({});
   };
 
+  const applyRecent = (hours: number) => {
+    setFormError(null);
+    setSearchParams(writeParams(recentDraft(draft, hours)));
+  };
+
   const goToPage = (next: number) => setSearchParams(writeParams(applied, next));
   const hasFilter = Boolean(applied.eventType || applied.from || applied.to);
 
@@ -74,8 +85,16 @@ export function AuditLogPage() {
           <button type="submit" className="button button-primary">Apply</button>
           {hasFilter && <button type="button" className="button button-secondary" onClick={handleReset}>Clear</button>}
         </div>
+        <div className="quick-ranges" role="group" aria-label="Quick time ranges">
+          <span className="quick-ranges-label">Quick range</span>
+          {QUICK_RANGES.map((range) => (
+            <button key={range.hours} type="button" className="chip" onClick={() => applyRecent(range.hours)}>
+              {range.label}
+            </button>
+          ))}
+        </div>
+        <InlineError message={formError} />
       </form>
-      <InlineError message={formError} />
 
       <section className="card card-flush">
         {logs.error ? (
